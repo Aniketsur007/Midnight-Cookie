@@ -1,68 +1,48 @@
 (() => {
   'use strict';
 
-  // --- Predictions (60 mixed 2027 fortunes: funny, sad, wild, roasting & kind) ---
+  // --- Predictions (40 exact 2027 fortunes, no repeats until all are shown) ---
   const PREDICTIONS = [
-    'In 2027, your group chat will finally agree on a dinner spot on the first try.',
-    'You will still buy iced coffee in January and complain that your hands are cold. Respect.',
-    'You will find a forgotten twenty in a winter coat pocket right when you need a treat.',
-    'Some nights in 2027 will feel a little quiet, and you will realize you miss a version of yourself you outgrew.',
-    'At 2:14 a.m. in August, you will end up in a waffle shop with strangers who feel like main characters.',
-    'A random Tuesday in April will turn into one of your favourite memories of the year.',
-    'Your screen time report will humble you at least forty-two Sundays in a row.',
-    'Your playlists will carry at least three road trips and zero awkward silences.',
-    'You will stare at a ceiling fan in May and forgive someone who never actually said sorry.',
-    'Someone you love will text you a photo that makes you laugh out loud on a quiet train.',
-    'You will say "I am leaving in five minutes" while still in a towel. Again.',
-    'You will nail a recipe on your first attempt and pretend it was no big deal.',
-    'An impulse haircut in October will either be iconic or a hat era. No in-between.',
-    'Your plants will thrive this year, even the dramatic one by the window.',
-    'You are going to outgrow a room you used to beg to be invited into, and it will ache a little.',
-    'You are going to catch every green light on a morning you really needed a break.',
-    'You have 47 open browser tabs right now, and zero of them are getting closed in 2027.',
-    'An old inside joke will come back stronger than ever in 2027.',
-    'You will accidentally book the wrong day for something and somehow end up in a better story.',
-    'You will accidentally become the friend everyone asks for life advice (and you will be great at it).',
-    'A song you used to skip will wreck you in the grocery store aisle next fall.',
-    'A last-minute "want to hang out?" will lead to the best night of your summer.',
-    'Your "quick nap" will last four hours and you will wake up thinking it is 2019.',
-    'Your coffee or tea order will be made with extra care at least twelve times this year.',
-    'You will adopt a completely unnecessary side quest in July and get weirdly good at it.',
-    'You will finally finish that thing you have been putting off, and it will take twenty minutes.',
-    'You will text "haha" to something that genuinely hurt your feelings, then go to sleep.',
-    'Good news will arrive in a boring-looking email when you least expect it.',
-    'Your sleep schedule is held together by vibes and spite, and honestly, it is impressive.',
-    'You will discover a new comfort show that feels like a warm blanket.',
-    'You will lock eyes with a raccoon or stray cat in 2027 and feel deeply understood.',
-    'Your laugh will be the reason someone else has a better week.',
-    'One goodbye this year will be quieter than you expected, and you will still be okay.',
-    'In 2027, your phone battery will somehow last through every single concert and late night.',
-    'You will start another hobby, buy all the gear, and abandon it by March. We still love you.',
-    'You will take a blurry photo with friends that ends up framed on a shelf.',
-    'Someone is going to hand you the aux cord at a party and you will alter the timeline.',
-    'A small risk you take in spring will pay off bigger than you planned.',
-    'You will look at old photos in December and wish you could hug who you were back then.',
-    'You will get the exact corner seat you wanted at your favourite cafe.',
-    'Your "I am just going to browse" will cost you at least eighty bucks every single time.',
-    'Someone is going to brag about you to their friends behind your back.',
-    'A random detour will put you in front of the best sunset you have ever seen.',
-    'You will sleep deeply on a Sunday afternoon without a single ounce of guilt.',
-    'You will miss someone you cannot text anymore, and then a friend will call right on cue.',
-    'Your parallel parking will be weirdly impressive all year long.',
-    'You will reply to a text in your head and then wonder why they are ignoring you.',
-    'You will stumble into a book, song, or movie that explains exactly how you feel.',
-    'You will win an argument in the shower three days too late, in stunning detail.',
-    'A friend will remember a tiny detail you mentioned months ago, and it will make your week.',
-    'You will spend less time worrying about what is next and more time enjoying right now.',
-    'Your snacks will always be the best ones at the table.',
-    'You are going to meet someone new in 2027 who immediately feels like an old friend.',
-    'You will try to act mysterious for a week and immediately overshare to a barista.',
-    'Every flight, train, or bus you really care about will run right on time.',
-    'A secret you thought you were terrible at keeping will turn into the best surprise party.',
-    'You will finally delete those 600 blurry screenshots. Probably. Maybe.',
-    'There will be a night where you laugh so hard your ribs hurt and forget what was stressing you.',
-    'A wild "why not?" in November will become your favourite story to tell at dinner.',
-    '2027 has a lot of gentle, bright mornings with your name on them.'
+    'In 2027 you will say "5 minutes" and arrive next financial year.',
+    'Your gym membership misses you. It has filed a missing person report.',
+    'You will reply "haha" with a completely straight face 4,000 times.',
+    'A great opportunity will knock. You will have headphones on.',
+    'Your phone will hit 1% exactly when you become interesting.',
+    'You will open the fridge 900 times. Nothing new will appear.',
+    'Love is coming. It is stuck in traffic.',
+    'Your "quick nap" will have its own time zone.',
+    'You will finally clean your room, by moving the pile to another chair.',
+    'Money will come to you. It will leave without saying goodbye.',
+    'You will join a meeting on mute and give your best speech ever.',
+    'A mosquito has chosen you as its 2027 project.',
+    'You will start a diet on Monday. Which Monday remains a mystery.',
+    'Someone will say "we should meet soon". Nobody will survive the planning.',
+    'Your alarm and you will continue to see other people.',
+    'You will wave back at someone who wasn\'t waving at you.',
+    'The group trip will happen. In the group chat only.',
+    'You will confidently send a voice note that could have been "ok".',
+    'Your WiFi will sense urgency and take the day off.',
+    'You will walk into a room and forget why. Twice. Same room.',
+    'A pigeon will judge your life choices.',
+    'You will become very rich in unread emails.',
+    'Your next great idea arrives in the shower and drowns there.',
+    'You will say "last episode" and then meet the sunrise.',
+    'An aunty will ask about your plans. Run.',
+    'You will lose an argument today and win it at 3 a.m. next week.',
+    'Your charger will be borrowed and begin a new life elsewhere.',
+    '2027 is your year. Terms and conditions apply.',
+    'You will practise your order, then panic and say "same".',
+    'Someone is thinking about you. It\'s the delivery guy. He\'s lost.',
+    'Your resolutions will last longer this year: a full 36 hours.',
+    'You will screenshot a recipe and never see it again.',
+    'Great success awaits, right after one more scroll.',
+    'You will buy a water bottle and become a new person for two days.',
+    'Your camera roll will be 80% photos of parking spots and receipts.',
+    'You will laugh at your own message before sending it. Nobody else will.',
+    'A samosa will solve a problem that therapy couldn\'t.',
+    'You will be the responsible friend. God help everyone.',
+    'Your crush will view your story. Calm down. It was on autoplay.',
+    'This cookie knows what you did in 2026. It has decided to laugh.'
   ];
 
   // --- Rich firework colours that stand out on a pale cream background ---
@@ -105,6 +85,7 @@
   const fortuneSlip = document.getElementById('fortune-slip');
   const fortuneText = document.getElementById('fortune-text');
   const anotherBtn = document.getElementById('another-cookie-btn');
+  const shareBtn = document.getElementById('share-fortune-btn');
 
   // --- Web Audio API sound engine ---
   const audio = {
@@ -460,9 +441,22 @@
     return pick;
   }
 
+  let copiedTimer = null;
+
+  function resetShareButton() {
+    if (copiedTimer) {
+      clearTimeout(copiedTimer);
+      copiedTimer = null;
+    }
+    if (shareBtn) {
+      shareBtn.textContent = 'Share my fortune';
+    }
+  }
+
   function crackCookie() {
     audio.unlock();
     audio.playCookieCrack();
+    resetShareButton();
 
     if (isCookieCracked) {
       cookieBtn.classList.remove('is-cracked');
@@ -476,8 +470,68 @@
     fortuneSlip.hidden = false;
   }
 
+  async function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // Fallback below
+      }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  async function shareFortune() {
+    audio.unlock();
+    audio.playSocialPop();
+
+    const fortune = fortuneText.textContent.trim();
+    const url = window.location.href;
+    const shareText = `${fortune}\n${url}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          text: fortune,
+          url
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    const copied = await copyToClipboard(shareText);
+    if (copied && shareBtn) {
+      shareBtn.textContent = 'Copied!';
+      if (copiedTimer) clearTimeout(copiedTimer);
+      copiedTimer = setTimeout(() => {
+        shareBtn.textContent = 'Share my fortune';
+        copiedTimer = null;
+      }, 1800);
+    }
+  }
+
   cookieBtn.addEventListener('click', crackCookie);
   anotherBtn.addEventListener('click', crackCookie);
+  if (shareBtn) {
+    shareBtn.addEventListener('click', shareFortune);
+  }
 
   // --- Canvas fireworks & midnight confetti ---
   let width = 0;

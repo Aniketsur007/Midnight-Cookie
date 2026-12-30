@@ -338,7 +338,16 @@ body {
   user-select: text;
 }
 
-.another-btn {
+.fortune-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.another-btn,
+.share-btn {
   padding: 9px 18px;
   background-color: var(--mint);
   color: var(--plum);
@@ -352,11 +361,19 @@ body {
   transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
 }
 
-.another-btn:hover {
+.share-btn {
+  background-color: var(--surface-tint);
+  font-size: 0.85rem;
+  padding: 9px 15px;
+}
+
+.another-btn:hover,
+.share-btn:hover {
   background-color: var(--butter);
 }
 
-.another-btn:active {
+.another-btn:active,
+.share-btn:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 var(--border);
 }
