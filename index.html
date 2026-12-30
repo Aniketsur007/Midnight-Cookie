@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Midnight Cookie — New Year 2027</title>
+  <meta name="description" content="A warm little New Year 2027 countdown, fireworks, and fortune cookies for friends.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 38c0-13 10-22 22-22 10 0 18 6 21 15 1 3-1 6-4 5-6-2-11-3-17-3-7 0-12 3-16 8-2 2-6 1-6-3z' fill='%23F7D154' stroke='%23352338' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M22 31c4-3 10-4 17-3' fill='none' stroke='%23D49B27' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M50 10l2.2 5.3L57.5 17.5l-5.3 2.2L50 25l-2.2-5.3-5.3-2.2 5.3-2.2z' fill='%23E9839D' stroke='%23352338' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Full-screen canvas for fireworks and midnight confetti -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand" data-no-firework>
+        <svg class="brand-logo" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <path d="M9 39c0-13.5 10.2-22.5 22.5-22.5 10.2 0 18.2 6.2 21 15.2.9 2.9-1.2 5.8-4.2 4.9-5.8-1.8-11.2-2.7-16.8-2.7-7 0-12.3 2.9-16.2 7.9-2.1 2.6-6.3 1.2-6.3-2.8z" fill="#F7D154" stroke="#352338" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M21 31.5c4.5-3 10.5-4 17.5-2.8" fill="none" stroke="#D49B27" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M50 10l2.1 5.1 5.1 2.1-5.1 2.1L50 24.4l-2.1-5.1-5.1-2.1 5.1-2.1z" fill="#E9839D" stroke="#352338" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Midnight Cookie</span>
+        </div>
+      </div>
+
+      <button id="mute-btn" class="mute-btn" type="button" aria-label="Mute sound" aria-pressed="false">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" hidden>
+          <path d="M11 5L6 9H3v6h3l5 4V5z" fill="currentColor"/>
+          <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="mute-label">Sound on</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <section class="countdown-section" aria-live="polite">
+        <p id="intro-copy" class="intro-copy">
+          Pull up a chair, tap anywhere on the sky for fireworks, and crack a cookie for 2027.
+        </p>
+
+        <div id="countdown-box" class="countdown-box">
+          <div class="time-unit">
+            <span id="days" class="time-value">00</span>
+            <span class="time-label">days</span>
+          </div>
+          <span class="time-sep" aria-hidden="true">:</span>
+          <div class="time-unit">
+            <span id="hours" class="time-value">00</span>
+            <span class="time-label">hrs</span>
+          </div>
+          <span class="time-sep" aria-hidden="true">:</span>
+          <div class="time-unit">
+            <span id="minutes" class="time-value">00</span>
+            <span class="time-label">min</span>
+          </div>
+          <span class="time-sep" aria-hidden="true">:</span>
+          <div class="time-unit">
+            <span id="seconds" class="time-value">00</span>
+            <span class="time-label">sec</span>
+          </div>
+        </div>
+
+        <h1 id="midnight-banner" class="midnight-banner" hidden>
+          Happy New Year 2027!
+        </h1>
+      </section>
+
+      <section class="cookie-section">
+        <button id="cookie-btn" class="cookie-btn" type="button" aria-label="Tap to crack the fortune cookie">
+          <svg id="cookie-svg" class="cookie-svg" viewBox="0 0 220 160" width="220" height="160" aria-hidden="true">
+            <!-- Soft ground shadow -->
+            <ellipse class="cookie-shadow" cx="110" cy="134" rx="68" ry="12" fill="#EADFD2"/>
+
+            <!-- Paper fortune slip (peeks out when cracked) -->
+            <g class="cookie-slip">
+              <rect x="64" y="62" width="92" height="24" rx="3" fill="#FFFDF9" stroke="#352338" stroke-width="2.5"/>
+              <line x1="74" y1="71" x2="146" y2="71" stroke="#E9839D" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="82" y1="78" x2="132" y2="78" stroke="#A8DEC9" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Left half of the fortune cookie -->
+            <g class="cookie-left">
+              <path d="M110 34C74 34 43 60 39 95c-1.4 12.2 10.6 20 22.8 14.5 14.6-6.6 29.2-11.2 48.2-11.5V34z" fill="#F7D154" stroke="#352338" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M55 88c11-18 28-29 48-32" fill="none" stroke="#FDE99B" stroke-width="4" stroke-linecap="round"/>
+              <path d="M62 100c14-6 29-10 44-11" fill="none" stroke="#D9A32B" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- Right half of the fortune cookie -->
+            <g class="cookie-right">
+              <path d="M110 34c36 0 67 26 71 61 1.4 12.2-10.6 20-22.8 14.5-14.6-6.6-29.2-11.2-48.2-11.5V34z" fill="#F4C43F" stroke="#352338" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M158 99c-13-6-28-10-44-11" fill="none" stroke="#D9A32B" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="152" cy="68" r="3" fill="#D9A32B"/>
+              <circle cx="141" cy="56" r="2.2" fill="#D9A32B"/>
+            </g>
+
+            <!-- Little celebratory sparks when cracked -->
+            <g class="cookie-sparks">
+              <path d="M110 12l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#E9839D" stroke="#352338" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="48" cy="40" r="4" fill="#A8DEC9" stroke="#352338" stroke-width="1.6"/>
+              <circle cx="174" cy="42" r="3.5" fill="#F7D154" stroke="#352338" stroke-width="1.6"/>
+            </g>
+          </svg>
+        </button>
+
+        <p id="cookie-hint" class="cookie-hint">Tap the cookie to crack it open</p>
+
+        <div id="fortune-slip" class="fortune-slip" hidden aria-live="polite">
+          <p id="fortune-text" class="fortune-text"></p>
+          <button id="another-cookie-btn" class="another-btn" type="button">Crack another</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="coffee-btn" href="https://buymeacoffee.com/aniketsur" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z" fill="#FCE38A" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M16 10.5h2a2.5 2.5 0 0 1 0 5h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8.5 5.5c0-1 1-1.5 1-2.5M12.5 5.5c0-1 1-1.5 1-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Buy me a coffee</span>
+      </a>
+
+      <nav class="social-links" aria-label="Social links">
+        <a class="social-link" href="https://github.com/Aniketsur007" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z" fill="currentColor"/>
+          </svg>
+        </a>
+        <a class="social-link" href="https://x.com/aniket_sur_dev" target="_blank" rel="noopener noreferrer" aria-label="Follow on X">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path d="M4 4l6.8 9.1L4.3 20h2.2l5.3-5.6L16 20h4l-7.1-9.5L19 4h-2.2l-4.9 5.2L8 4H4z" fill="currentColor"/>
+          </svg>
+        </a>
+        <a class="social-link" href="https://www.linkedin.com/in/aniket-sur" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="8" cy="8.5" r="1.3" fill="currentColor"/>
+            <path d="M8 11.5v5.5M12 17v-5.5m0 2c0-1.5 1-2.5 2.4-2.5s2.1 1 2.1 2.5V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="social-link" href="https://aniketsur.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit portfolio">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+            <ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M3.5 12h17" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
